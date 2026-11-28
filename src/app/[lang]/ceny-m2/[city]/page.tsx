@@ -49,6 +49,12 @@ interface RouteParams {
 export const revalidate = 86_400;
 export const dynamicParams = false;
 
+/** Wybiera pełny wariant, a gdy nie mieści się w SERP - krótszy bez utraty sensu. */
+function withLimit(full: string, compact: string, max: number): string {
+  if (full.length <= max) return full;
+  return compact.length <= max ? compact : compact.slice(0, max).trimEnd();
+}
+
 const COPY: Record<
   Locale,
   {
@@ -90,7 +96,11 @@ const COPY: Record<
     ctaText:
       "Wyślij budżet i preferencje. Przygotujemy 3-5 ofert z wyliczonym zwrotem i pełnymi kosztami zakupu.",
     metaTitle: (city, median, yieldValue) =>
-      `Ceny nieruchomości ${city} ${MARKET_YEAR}: ${median}/m², ROI ${yieldValue}`,
+      withLimit(
+        `Ceny nieruchomości ${city} ${MARKET_YEAR}: ${median}/m², ROI ${yieldValue}`,
+        `Ceny nieruchomości ${city} ${MARKET_YEAR}: ${median}/m²`,
+        60,
+      ),
     metaDescription: (city, median, yieldValue) =>
       `Ceny w ${city}: mediana ${median}/m², ROI najmu ${yieldValue} brutto. Sprawdź ceny, zwrot i czas ekspozycji w każdej dzielnicy oraz historię cen 2016-2026.`,
     faqTitle: (city) => `Pytania i odpowiedzi - ${city}`,
@@ -119,7 +129,11 @@ const COPY: Record<
     ctaText:
       "Send your budget and preferences. We shortlist 3-5 properties with the return modelled and the full cost of buying.",
     metaTitle: (city, median, yieldValue) =>
-      `Property prices ${city} ${MARKET_YEAR}: ${median}/m², ${yieldValue} yield`,
+      withLimit(
+        `Property prices ${city} ${MARKET_YEAR}: ${median}/m², ${yieldValue} yield`,
+        `Property prices ${city} ${MARKET_YEAR}: ${median}/m²`,
+        60,
+      ),
     metaDescription: (city, median, yieldValue) =>
       `Prices in ${city}: median ${median}/m² and ${yieldValue} gross yield. Check prices, returns and time on market in every area, plus the 2016-2026 history.`,
     faqTitle: (city) => `${city}: questions and answers`,
@@ -148,7 +162,11 @@ const COPY: Record<
     ctaText:
       "Envíanos tu presupuesto y preferencias. Preparamos de 3 a 5 ofertas con retorno calculado y todos los gastos de compra.",
     metaTitle: (city, median, yieldValue) =>
-      `Precio m² ${city} ${MARKET_YEAR}: ${median}/m² y ${yieldValue} rentabilidad`,
+      withLimit(
+        `Precio m² ${city} ${MARKET_YEAR}: ${median}/m² y ${yieldValue} ROI`,
+        `Precio m² ${city} ${MARKET_YEAR}: ${median}/m²`,
+        60,
+      ),
     metaDescription: (city, median, yieldValue) =>
       `Precios en ${city}: mediana ${median}/m² y rentabilidad bruta ${yieldValue}. Consulta precios, retorno y tiempo de venta por zona y la evolución 2016-2026.`,
     faqTitle: (city) => `${city}: preguntas y respuestas`,
@@ -305,7 +323,6 @@ export async function generateMetadata({
     path: `/${PRICE_REPORT.slug}/${city.slug}`,
     keywords,
     locale,
-    rawSerp: true,
   });
 }
 

@@ -86,7 +86,6 @@ export async function generateMetadata({
     keywords: content.keywords,
     noindex: !content.isIndexable,
     locale,
-    rawSerp: true,
   });
 }
 

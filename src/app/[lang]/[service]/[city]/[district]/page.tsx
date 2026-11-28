@@ -93,7 +93,6 @@ export async function generateMetadata({
     keywords: [...content.keywords, PRICE_HISTORY_KEYWORD[locale]],
     noindex: !content.isIndexable,
     locale,
-    rawSerp: true,
   });
 }
 

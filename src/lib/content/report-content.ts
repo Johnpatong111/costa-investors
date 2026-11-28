@@ -15,7 +15,6 @@ import { formatEur, formatPrice, formatRate } from "../utils/format";
 import { pick } from "./deterministic";
 import {
   MAX_DESCRIPTION_LENGTH,
-  MAX_TITLE_LENGTH,
   clip,
   countWords,
   type ContentBlock,
@@ -88,9 +87,11 @@ export function buildPriceReport(entry: DistrictEntry): PriceReport {
     "h1",
   );
 
+  const fullTitle = `Ceny m² ${district.name} (${city.name}) ${MARKET_YEAR}: ${formatPrice(stats.pricePerM2)} €/m², ROI ${formatRate(stats.rentalYield)}`;
+  const compactTitle = `Ceny ${district.name} (${city.name}) ${MARKET_YEAR}: ${formatPrice(stats.pricePerM2)} €/m²`;
   const metaTitle = clip(
-    `Ceny m² i ROI ${district.name} (${city.name}) ${MARKET_YEAR}`,
-    MAX_TITLE_LENGTH,
+    fullTitle.length <= 60 ? fullTitle : compactTitle,
+    60,
   );
 
   const metaDescription = clip(

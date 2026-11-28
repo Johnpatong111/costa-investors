@@ -121,7 +121,7 @@ export const en = {
       "Prices and ROI in {district} ({city}) - {year} report",
       "Price per m² in {districtLoc} ({city}). Investment analysis",
     ],
-    metaTitle: "Prices and ROI {district} ({city}) {year}",
+    metaTitle: "Prices {district} ({city}) {year}: {price}/m², {yield} yield",
     metaDescription:
       "Prices in {districtLoc}: {price} €/m², {yield} yield, {growth} growth y/y. Report with rent, purchase costs and five-year return.",
     lead: "Median asking price in {districtLoc} is {price} €/m² (data: {dataAsOf}), {pricePosition}. Gross yield is {yield} and roughly {netYield} net, with prices up {growth} y/y. Below: rents, purchase costs and a comparison with other areas of {cityGen}.",

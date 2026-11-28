@@ -83,7 +83,6 @@ export async function generateMetadata({
     path: `/${service.slug}`,
     keywords: [copy.name, `${copy.name} Costa Blanca`, `${copy.name} Costa Cálida`, ...ADVISORY_KEYWORDS[locale]],
     locale,
-    rawSerp: true,
     // Dedykowany holenderski landing dla kupujących. Hreflang musi być
     // dwustronny, więc huby kupna linkują do NL, a NL do hubów.
     extraLanguages:
