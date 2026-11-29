@@ -29,7 +29,7 @@ export default async function TermsPage({
   params: Promise<{ lang: string }>;
 }) {
   const locale = assertLocale((await params).lang);
-  const doc = getLegal(locale).privacy;
+  const doc = getLegal(locale).terms;
 
   return (
     <Section className="pt-10">

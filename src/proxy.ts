@@ -83,6 +83,16 @@ export function proxy(request: NextRequest) {
     }
   })();
 
+  // Parametry budżetowe są pozostałością po starych linkach. Strona ich nie
+  // interpretuje, więc każdy wariant był duplikatem tej samej treści.
+  // 301 zachowuje link equity i usuwa nieskończoną rodzinę URL-i.
+  const budgetParams = ["budzet", "budget", "presupuesto"];
+  if (budgetParams.some((key) => request.nextUrl.searchParams.has(key))) {
+    const cleanUrl = request.nextUrl.clone();
+    for (const key of budgetParams) cleanUrl.searchParams.delete(key);
+    return NextResponse.redirect(cleanUrl, 301);
+  }
+
 
   // `/nl/...` is een losse Nederlandstalige landingsroute (geen `[lang]`).
   // Zonder deze uitzondering zou proxy hem naar /en/nl/... of /pl/nl/... sturen.
