@@ -189,7 +189,7 @@ export default async function PriceReportIndexPage({
                 <tr key={city.slug} className="odd:bg-white even:bg-brand-50/40">
                   <th scope="row" className="px-4 py-3 text-left font-medium">
                     <Link
-                      href={translatePath(`/${PRICE_REPORT.slug}/${city.slug}/${city.districts[0]?.slug ?? ""}`, locale)}
+                      href={translatePath(`/${PRICE_REPORT.slug}/${city.slug}`, locale)}
                       className="text-brand-900 underline decoration-brand-300 underline-offset-2 hover:decoration-brand-700"
                     >
                       {city.name}
@@ -273,10 +273,14 @@ export default async function PriceReportIndexPage({
                   .map((city) => (
                     <li key={city.slug}>
                       <Link
-                        href={translatePath(`/${PRICE_REPORT.slug}/${city.slug}/${city.districts[0]?.slug ?? ""}`, locale)}
+                        href={translatePath(`/${PRICE_REPORT.slug}/${city.slug}`, locale)}
                         className="hover:text-brand-950 hover:underline"
                       >
-                        Ceny i ROI - {city.name}
+                        {locale === "es"
+                          ? `Precios y ROI: ${city.name}`
+                          : locale === "en"
+                            ? `Prices and ROI: ${city.name}`
+                            : `Ceny i ROI - ${city.name}`}
                       </Link>
                     </li>
                   ))}
