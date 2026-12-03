@@ -134,7 +134,11 @@ export default async function HomePage({
                 href={translatePath(`/${PRICE_REPORT.slug}/${city.slug}`, locale)}
                 className="block rounded-lg border border-brand-100 bg-white px-3 py-2 text-brand-800 hover:border-brand-300 hover:text-brand-950"
               >
-                {city.name}
+                {locale === "es"
+                  ? `${city.name}: precios m²`
+                  : locale === "en"
+                    ? `${city.name}: prices m²`
+                    : `${city.name}: ceny m²`}
               </Link>
             </li>
           ))}
