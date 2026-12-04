@@ -38,14 +38,10 @@ export const metadata: Metadata = {
     "nie nummer spanje",
   ],
   alternates: {
+    // Strona NL jest samodzielnym landingiem: pozostałe locale nie mają
+    // linku zwrotnego do /nl, więc hreflang byłby ignorowany. Zostawiamy
+    // wyłącznie canonical, żeby nie wysyłać sprzecznych sygnałów.
     canonical: absoluteUrl(PATH),
-    languages: {
-      nl: absoluteUrl(PATH),
-      en: absoluteUrl("/en/apartments-for-sale"),
-      es: absoluteUrl("/es/apartamentos-en-venta"),
-      pl: absoluteUrl("/pl/apartamenty-na-sprzedaz"),
-      "x-default": absoluteUrl("/pl/apartamenty-na-sprzedaz"),
-    },
   },
   openGraph: {
     type: "website",
