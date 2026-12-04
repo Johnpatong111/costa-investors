@@ -214,8 +214,13 @@ export default async function CityServicePage({
             title: ui.investmentReport,
             links: [
               {
-                href: translatePath(`/${PRICE_REPORT.slug}`, locale),
-                label: `Ceny m² i ROI w ${city.nameLocative}`,
+                href: translatePath(`/${PRICE_REPORT.slug}/${city.slug}`, locale),
+                label:
+                  locale === "es"
+                    ? `Precios m² y ROI en ${city.nameLocative}`
+                    : locale === "en"
+                      ? `Prices m² and ROI in ${city.nameLocative}`
+                      : `Ceny m² i ROI w ${city.nameLocative}`,
                 meta: `${formatEur(city.pricePerM2)}/m²`,
               },
             ],
